@@ -27,3 +27,30 @@ form.addEventListener('submit', (evento) => {
     input.value = '';
     actualizarResumen();
 });
+
+// Crea el elemento de una tarea y lo agrega al final de la lista
+function crearTarea(texto) {
+    const li = document.createElement('li');
+    li.classList.add('tarea');
+    
+    const span = document.createElement('span');
+    span.classList.add('tarea-texto');
+    span.textContent = texto;
+    
+    const botones = document.createElement('div');
+    botones.classList.add('tarea-botones');
+    
+    const btnCompletar = document.createElement('button');
+    btnCompletar.classList.add('btn-completar');
+    btnCompletar.textContent = 'Completar';
+    btnCompletar.type = 'button';
+    
+    const btnEliminar = document.createElement('button');
+    btnEliminar.classList.add('btn-eliminar');
+    btnEliminar.textContent = 'Eliminar';
+    btnEliminar.type = 'button';
+    
+    botones.append(btnCompletar, btnEliminar);
+    li.append(span, botones);
+    lista.append(li);
+}

@@ -7,9 +7,30 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+    <main class="container">
+        <h1>Lista de tareas</h1>
 
+        <p class="stats">
+            Total: <span id="total">0</span> |
+            Completadas: <span id="completadas">0</span> |
+            Pendientes: <span id="pendientes">0</span>
+        </p>
 
+        <div class="progreso-wrapper">
+            <div class="progreso-barra">
+                <div id="progreso-relleno" class="progreso-relleno"></div>
+            </div>
+            <p id="progreso-texto">0 % completado</p>
+        </div>
 
+        <form id="form-tarea" class="form-tarea">
+            <input type="text" id="input-tarea" placeholder="Escribe una tarea..." autocomplete="off">
+            <button type="submit">Agregar</button>
+        </form>
+        <p id="error-mensaje" class="error-mensaje"></p>
+        <ul id="lista-tareas" class="lista-tareas"></ul>
+        <p id="vacio-mensaje" class="vacio-mensaje">No hay tareas registradas</p>
+    </main>
     <script src="js/app.js" defer></script>
 </body>
 </html>

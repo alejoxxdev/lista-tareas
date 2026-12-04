@@ -75,3 +75,24 @@ lista.addEventListener('click', (evento) => {
         actualizarResumen();
     }
 });
+
+// Calcula contadores y progreso, y actualiza la interfaz, se llama tras cada accion
+function actualizarResumen() {
+    const tareas = lista.querySelectorAll('.tarea');
+    const total = tareas.length;
+    const completadas = lista.querySelectorAll('.tarea.completada').length;
+    const pendientes = total - completadas;
+    const porcentaje = total === 0 ? 0 : Math.round((completadas / total) * 100);
+
+    totalEl.textContent = total;
+    completadasEl.textContent = completadas;
+    pendientesEl.textContent = pendientes;
+
+    progresoRelleno.style.width = porcentaje + '%';
+    progresoTexto.textContent = porcentaje + ' % completado';
+
+    vacioMensaje.style.display = total === 0 ? 'block' : 'none';
+}
+
+// Estado inicial
+actualizarResumen();

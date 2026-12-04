@@ -32,25 +32,46 @@ form.addEventListener('submit', (evento) => {
 function crearTarea(texto) {
     const li = document.createElement('li');
     li.classList.add('tarea');
-    
+
     const span = document.createElement('span');
     span.classList.add('tarea-texto');
     span.textContent = texto;
-    
+
     const botones = document.createElement('div');
     botones.classList.add('tarea-botones');
-    
+
     const btnCompletar = document.createElement('button');
     btnCompletar.classList.add('btn-completar');
     btnCompletar.textContent = 'Completar';
     btnCompletar.type = 'button';
-    
+
     const btnEliminar = document.createElement('button');
     btnEliminar.classList.add('btn-eliminar');
     btnEliminar.textContent = 'Eliminar';
     btnEliminar.type = 'button';
-    
+
     botones.append(btnCompletar, btnEliminar);
     li.append(span, botones);
     lista.append(li);
 }
+
+// Delegacion de eventos: un solo listener para Completar/Desmarcar y Eliminar
+lista.addEventListener('click', (evento) => {
+    const elemento = evento.target;
+    const tarea = elemento.closest('.tarea');
+
+    if (!tarea) {
+        return;
+    }
+
+    if (elemento.classList.contains('btn-completar')) {
+        const estaCompletada = tarea.classList.toggle('completada');
+        elemento.textContent = estaCompletada ? 'Desmarcar' : 'Completar';
+        actualizarResumen();
+    } 
+
+    if (elemento.classList.contains('btn-eliminar')) {
+        tarea.remove();
+        actualizarResumen();
+    }
+});
